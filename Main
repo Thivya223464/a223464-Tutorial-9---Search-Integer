@@ -1,0 +1,78 @@
+import java.util.Scanner;
+public class Main {
+
+    static class Node {
+        int key;
+        Node left, right;
+
+        Node(int item) {
+            key = item;
+            left = right = null;
+        }
+    }
+
+    static Node insert(Node root, int key) {
+
+        if (root == null) {
+            return new Node(key);
+        }
+
+        if (key < root.key) {
+            root.left = insert(root.left, key);
+        }
+        else if (key > root.key) {
+            root.right = insert(root.right, key);
+        }
+
+        return root;
+    }
+
+    static boolean search(Node root, int key) {
+
+        if (root == null) {
+            return false;
+        }
+
+        if (root.key == key) {
+            return true;
+        }
+
+        if (key < root.key) {
+            return search(root.left, key);
+        }
+
+        return search(root.right, key);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        Node root = null;
+
+        while (sc.hasNextInt()) {
+
+            int num = sc.nextInt();
+
+            if (num == 0) {
+                break;
+            }
+
+            root = insert(root, num);
+        }
+
+        int target = sc.nextInt();
+
+        if (search(root, target)) {
+            System.out.println("Number " + target +
+                    " is FOUND in this tree.");
+        }
+        else {
+            System.out.println("Number " + target +
+                    " is NOT FOUND in this tree.");
+        }
+
+        sc.close();
+    }
+}
+
